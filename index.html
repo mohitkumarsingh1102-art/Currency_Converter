@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Currency Converter - Check Exchange Rates Online</title>
+    <meta name="description" content="Free online currency converter. Enter an amount, choose two currencies such as USD and INR, and get the exchange rate." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0b2b33" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Currency Converter" />
+    <meta property="og:description" content="Convert between currencies and check exchange rates." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230b7a57'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Currency Converter",
+        "description": "Convert between currencies and check exchange rates.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any"
+      }
+    </script>
+    <style>
+      :root {
+        --ink: #172a36;
+        --green: #0b7a57;
+        --blue: #1c5fd4;
+        --line: #d5dee6;
+        --radius: 0.75rem;
+        --gradient: linear-gradient(90deg, var(--green), var(--blue));
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        color: var(--ink);
+        min-height: 100vh;
+        min-height: 100svh; /* visible height on phones, excluding browser bars */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 24px 16px;
+        /* Currency symbols drawn as an SVG, so no image file is needed */
+        background:
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='%23ffffff' fill-opacity='.11' font-family='serif'%3E%3Ctext x='20' y='55' font-size='44'%3E$%3C/text%3E%3Ctext x='140' y='45' font-size='34'%3E%E2%82%AC%3C/text%3E%3Ctext x='85' y='125' font-size='52'%3E%E2%82%B9%3C/text%3E%3Ctext x='185' y='150' font-size='38'%3E%C2%A3%3C/text%3E%3Ctext x='25' y='200' font-size='36'%3E%C2%A5%3C/text%3E%3Ctext x='130' y='220' font-size='30'%3E%E2%82%A9%3C/text%3E%3C/svg%3E"),
+          linear-gradient(135deg, #0b2b33, #12485a 55%, #163a6b);
+      }
+      .container {
+        width: 100%;
+        max-width: 420px;
+        background: #fff;
+        padding: 2rem;
+        border-radius: 1.5rem;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      }
+      h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.6rem, 7vw, 2.1rem);
+        line-height: 1.2;
+        color: var(--green);
+      }
+      .intro {
+        margin-top: 0.5rem;
+        line-height: 1.5;
+        color: #4d5d6b;
+      }
+      form {
+        margin-top: 1.75rem;
+      }
+      label {
+        display: block;
+        margin-bottom: 0.4rem;
+        font-weight: 600;
+      }
+      .amount input,
+      .select-container {
+        width: 100%;
+        height: 3rem;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        font: inherit;
+        color: var(--ink);
+      }
+      .amount input {
+        padding: 0 0.75rem;
+      }
+      .amount input:focus,
+      .select-container:focus-within {
+        outline: none;
+        border-color: var(--blue);
+        box-shadow: 0 0 0 3px rgba(28, 95, 212, 0.18);
+      }
+      .dropdown {
+        display: flex;
+        align-items: flex-end;
+        gap: 0.75rem;
+        margin-top: 1.25rem;
+      }
+      .from,
+      .to {
+        flex: 1;
+        min-width: 0;
+      }
+      .select-container {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0 0.6rem;
+      }
+      .select-container img {
+        width: 2rem;
+        flex-shrink: 0;
+      }
+      .select-container select {
+        width: 100%;
+        min-width: 0;
+        border: none;
+        outline: none;
+        background: transparent;
+        font: inherit;
+        font-weight: 600;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .swap {
+        width: 2.5rem;
+        height: 3rem;
+        flex-shrink: 0;
+        background: #eef6f4;
+        color: var(--green);
+      }
+      .msg {
+        margin: 1.5rem 0;
+        padding: 0.9rem;
+        border-radius: var(--radius);
+        background: #eef6f4;
+        text-align: center;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+      button {
+        width: 100%;
+        height: 3.25rem;
+        border: none;
+        border-radius: var(--radius);
+        background: var(--gradient);
+        color: #fff;
+        font: inherit;
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      button:hover {
+        filter: brightness(1.12);
+      }
+      button:focus-visible {
+        outline: 3px solid var(--ink);
+        outline-offset: 2px;
+      }
+      @media (max-width: 380px) {
+        .container {
+          padding: 1.5rem 1rem;
+        }
+        .dropdown {
+          gap: 0.4rem;
+        }
+        .select-container img {
+          width: 1.5rem;
+        }
+      }
+      /* Compact layout for phone screens */
+      @media (max-width: 480px), (max-height: 700px) {
+        body {
+          padding: 12px;
+        }
+        .container {
+          padding: 1.25rem 1rem;
+        }
+        .intro {
+          display: none;
+        }
+        form {
+          margin-top: 1rem;
+        }
+        .dropdown {
+          margin-top: 0.75rem;
+        }
+        .msg {
+          margin: 0.9rem 0;
+          padding: 0.7rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <h1>Currency Converter</h1>
+      <p class="intro">Check the exchange rate between two currencies, such as US dollars and Indian rupees.</p>
+
+      <form action="">
+        <div class="amount">
+          <label for="amount">Enter amount</label>
+          <input type="number" id="amount" name="amount" value="1" min="0" step="any" inputmode="decimal" placeholder="Enter amount" />
+        </div>
+
+        <div class="dropdown">
+          <div class="from">
+            <label for="from">From</label>
+            <div class="select-container">
+              <img src="https://flagsapi.com/US/flat/64.png" alt="Flag of the source currency" width="32" height="32" />
+              <select name="from" id="from"></select>
+            </div>
+          </div>
+          <button type="button" class="swap" aria-label="Swap currencies">
+            <i class="fa-solid fa-arrow-right-arrow-left" aria-hidden="true"></i>
+          </button>
+          <div class="to">
+            <label for="to">To</label>
+            <div class="select-container">
+              <img src="https://flagsapi.com/IN/flat/64.png" alt="Flag of the target currency" width="32" height="32" />
+              <select name="to" id="to"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="msg" aria-live="polite">Getting exchange rate...</div>
+        <button type="submit">Get Exchange Rate</button>
+      </form>
+    </main>
+    <script src="codes.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
